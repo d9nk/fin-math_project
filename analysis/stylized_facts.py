@@ -27,6 +27,8 @@ def smoothed_acf(values, lag):
 def hill_index(values, tail=HILL_TAIL):
     ordered = np.sort(np.abs(np.asarray(values, dtype=float)))[::-1]
     tail_size = int(tail * len(ordered))
+    if tail_size == 0 or ordered[tail_size] <= 0:
+        return float("nan")
     return float(1.0 / np.mean(np.log(ordered[:tail_size] / ordered[tail_size])))
 
 
@@ -70,7 +72,10 @@ def relative_gap(implied_variance, realised_variance):
     implied = np.asarray(implied_variance, dtype=float)
     realised = np.asarray(realised_variance, dtype=float)
     paired = np.isfinite(implied) & np.isfinite(realised)
-    return float(implied[paired].sum() / realised[paired].sum() - 1.0)
+    denominator = realised[paired].sum()
+    if denominator == 0:
+        return float("nan")
+    return float(implied[paired].sum() / denominator - 1.0)
 
 
 def load_closes(name):
@@ -111,4 +116,5 @@ def data_summary():
 
 
 if __name__ == "__main__":
+    RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / SUMMARY_FILE).write_text(json.dumps(data_summary(), indent=2, allow_nan=False) + "\n")

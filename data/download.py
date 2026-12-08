@@ -20,7 +20,6 @@ VIX_FILE = "vix.csv"
 def fetch(url):
     request = Request(url, headers={"User-Agent": USER_AGENT})
 
-
     with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
         return response.read().decode("utf-8")
 
@@ -31,7 +30,6 @@ def closes_table(dates, closes):
 
     if table.empty:
         raise ValueError(f"no closes between {FIRST_DAY} and {LAST_DAY}")
-    
 
     if not (table.date.is_monotonic_increasing and table.date.is_unique):
         raise ValueError("the dates of the closes are not strictly increasing")
@@ -41,13 +39,15 @@ def closes_table(dates, closes):
 
 def parse_yahoo_chart(payload):
     chart = payload["chart"]
-    
+
     if not chart.get("result"):
         raise ValueError(f"Yahoo returned no chart result, error: {chart.get('error')}")
 
     result = chart["result"][0]
     timestamps = result.get("timestamp", [])
     closes = result["indicators"]["quote"][0].get("close", [])
+    if len(timestamps) != len(closes):
+        raise ValueError(f"Yahoo returned {len(timestamps)} timestamps and {len(closes)} closes")
 
     return closes_table(pd.to_datetime(timestamps, unit="s").normalize(), closes)
 

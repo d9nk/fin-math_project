@@ -24,3 +24,9 @@ def test_unsorted_dates_are_rejected():
     rows = "01/04/2000,24.36,26.15,23.98,24.21\n01/03/2000,27.01,27.18,24.80,27.01\n"
     with pytest.raises(ValueError):
         parse_cboe_history("DATE,OPEN,HIGH,LOW,CLOSE\n" + rows)
+
+
+def test_yahoo_mismatched_lengths_are_rejected():
+    payload = {"chart": {"result": [{"timestamp": [946910400, 946996800], "indicators": {"quote": [{"close": [1455.22]}]}}]}}
+    with pytest.raises(ValueError, match="timestamps"):
+        parse_yahoo_chart(payload)

@@ -42,3 +42,8 @@ def test_absolute_to_deviation_of_normal_returns():
 def test_absolute_to_deviation_sums_whole_periods():
     ratio = absolute_to_deviation([1.0, 1.0, -3.0, -3.0, 5.0], 2)
     assert ratio == pytest.approx(4.0 / np.std([2.0, -6.0], ddof=1))
+
+
+def test_degenerate_inputs_return_nan_cleanly():
+    assert np.isnan(hill_index(np.zeros(50)))
+    assert np.isnan(relative_gap([0.04, 0.05], [0.0, 0.0]))
