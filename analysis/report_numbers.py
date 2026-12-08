@@ -69,15 +69,12 @@ def number(value, decimals):
     if not np.isfinite(value):
         raise ValueError(f"cannot write the number {value}")
     text = f"{abs(value):,.{decimals}f}".replace(",", r"\,")
-
-
     return r"\ensuremath{-}" + text if round(value, decimals) < 0 else text
 
 
 def integer(value):
     if value != round(value):
         raise ValueError(f"{value} is not a whole number")
-    
     return number(value, 0)
 
 
@@ -90,17 +87,16 @@ def basis_points(value):
 
 
 def significant(value, digits=3):
+    if not np.isfinite(value):
+        raise ValueError(f"cannot write the number {value}")
     if value == 0:
         return "0"
     rounded = float(f"{value:.{digits}g}")
-
-
     return number(rounded, max(digits - 1 - floor(log10(abs(rounded))), 0))
 
 
 def as_written(value):
     decimals = len(np.format_float_positional(value, trim="-").partition(".")[2])
-
     return number(value, decimals)
 
 
@@ -108,8 +104,12 @@ def p_value(value):
     return r"\ensuremath{<}\,0.001" if value < 0.001 else significant(value)
 
 
+def optional(formatter, value, *args):
+    return "---" if value is None else formatter(value, *args)
+
+
 def prediction(value):
-    return "---" if value is None else points(value)
+    return optional(points, value)
 
 
 def yes_no(flag):
@@ -121,8 +121,6 @@ def in_words(items):
         return "none"
     if len(items) == 1:
         return items[0]
-    
-
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
@@ -144,7 +142,6 @@ def world_interval(replications, column, name):
 
 
 def data_numbers(data, first_year, last_year):
-
     return {
         "dataFirstYear": str(first_year),
         "dataLastYear": str(last_year),
@@ -285,7 +282,9 @@ def calibration_numbers(calibration):
         "calibrationCoarseHalfWidth": as_written(COARSE_HALF_WIDTH),
         "calibrationFinePoints": integer(FINE_POINTS),
         "calibrationFineHalfWidth": as_written(FINE_HALF_WIDTH),
-        "calibrationNelderMeadEvaluations": integer(calibration["nelder_mead"]["evaluations"]),
+        "calibrationNelderMeadEvaluations": integer(
+            0 if calibration["nelder_mead"] is None else calibration["nelder_mead"]["evaluations"]
+        ),
         "calibrationRuns": integer(RUNS),
         "calibrationDays": integer(calibration["days"]),
         "calibrationBurnIn": integer(calibration["burn_in"]),
@@ -307,6 +306,7 @@ def run_numbers(replications):
     failed = replications[replications.failed]
     multiple_roots = world_table(replications, "multiple_root_share")
     users_84 = multiple_roots["users_84"]
+    positive_84 = users_84[users_84 > 0]
 
     return {
         "runWorlds": integer(replications.world.nunique()),
@@ -315,8 +315,8 @@ def run_numbers(replications):
         "runFailed": integer(len(failed)),
         "runFailedWorldNumbers": ", ".join(str(world) for world in sorted(set(failed.world))) or "none",
         "runUsersSixtyThreeMultipleRootWorlds": integer((multiple_roots["users_63"] > 0).sum()),
-        "runUsersEightyFourMultipleRootWorlds": integer((users_84 > 0).sum()),
-        "runUsersEightyFourMultipleRootShare": significant(100 * users_84[users_84 > 0].mean(), 2),
+        "runUsersEightyFourMultipleRootWorlds": integer(len(positive_84)),
+        "runUsersEightyFourMultipleRootShare": significant(100 * positive_84.mean(), 2) if len(positive_84) else "0",
         "runBaseRealisedVolatility": number(100 * world_mean(replications, "realised_volatility"), 1),
         "runNoImpactRealisedVolatility": number(100 * world_mean(replications, "realised_volatility", "no_impact"), 1),
         "runNoImpactGap": points(world_mean(replications, "gap", "no_impact")),
@@ -358,7 +358,7 @@ def hypothesis_numbers(tests, replications):
         "hOneBootstrapHigh": points(h1["bootstrap_high"]),
         "hOnePredictedLow": prediction(h1["predicted_low"]),
         "hOnePredictedHigh": prediction(h1["predicted_high"]),
-        "hOneRatioToPredictedHigh": significant(h1["ratio_to_predicted_high"]),
+        "hOneRatioToPredictedHigh": optional(significant, h1["ratio_to_predicted_high"]),
         "hOneShareOfDataGap": number(100 * h1["share_of_data_gap"], 1),
         "hOneVolatilityPoints": number(100 * realised * (sqrt(1 + h1["mean_difference"]) - 1), 2),
         **interval_numbers("hTwo", h2, "hodges_lehmann"),
@@ -372,8 +372,8 @@ def hypothesis_numbers(tests, replications):
         "hTwoPairedTP": p_value(h2["paired_t_p"]),
         "hTwoPredictedLow": prediction(h2["predicted_low"]),
         "hTwoPredictedHigh": prediction(h2["predicted_high"]),
-        "hTwoRatioToPredictedLow": significant(h2["ratio_to_predicted_low"]),
-        "hTwoRatioToPredictedHigh": significant(h2["ratio_to_predicted_high"]),
+        "hTwoRatioToPredictedLow": optional(significant, h2["ratio_to_predicted_low"]),
+        "hTwoRatioToPredictedHigh": optional(significant, h2["ratio_to_predicted_high"]),
         **interval_numbers("hThree", h3, "beta"),
         "hThreeStandardError": points(h3["standard_error"]),
         "hThreeStatistic": significant(h3["statistic"]),
@@ -389,8 +389,8 @@ def hypothesis_numbers(tests, replications):
         "hThreeRatio": number(h3["ratio"], 3),
         "hThreeRatioCiLow": number(h3["ratio_ci_low"], 3),
         "hThreeRatioCiHigh": number(h3["ratio_ci_high"], 3),
-        "hThreePredictedRatioLow": number(h3["predicted_ratio_low"], 3),
-        "hThreePredictedRatioHigh": number(h3["predicted_ratio_high"], 3),
+        "hThreePredictedRatioLow": optional(number, h3["predicted_ratio_low"], 3),
+        "hThreePredictedRatioHigh": optional(number, h3["predicted_ratio_high"], 3),
         "hThreePredictedLow": prediction(h3["predicted_low"]),
         "hThreePredictedHigh": prediction(h3["predicted_high"]),
         "testsSmallestEffectOfInterest": points(tests["smallest_effect_of_interest"]),
@@ -419,13 +419,17 @@ def exploratory_numbers(exploratory):
     weighted = footprints["exposure_weighted_gap"]["mean"]
     path_only = footprints["path_premium"]["mean"]
 
+    weighting_share = number(100 * (registered - weighted) / registered, 1) if registered else "---"
+    remainder_share = number(100 * (weighted - path_only) / registered, 1) if registered else "---"
+    path_share = number(100 * path_only / registered, 1) if registered else "---"
+
     return {
         "exploratoryFootprintsGapMean": points(registered),
         **interval_numbers("exploratoryFootprintsExposureWeightedGap", footprints["exposure_weighted_gap"]),
         "exploratoryFootprintsPathPremiumMean": points(path_only),
-        "exploratoryWeightingShare": number(100 * (registered - weighted) / registered, 1),
-        "exploratoryRemainderShare": number(100 * (weighted - path_only) / registered, 1),
-        "exploratoryPathShare": number(100 * path_only / registered, 1),
+        "exploratoryWeightingShare": weighting_share,
+        "exploratoryRemainderShare": remainder_share,
+        "exploratoryPathShare": path_share,
         "exploratoryImpactOffExposureWeightedGap": points(exploratory["impact_off"]["exposure_weighted_gap"]),
         **interval_numbers("exploratoryAmplificationOrders", amplification["orders"]),
         **interval_numbers("exploratoryAmplificationWithinRun", amplification["within_run"]),
@@ -539,7 +543,7 @@ def speculator_rows(config, estimated):
     rows = []
     for name, (symbol, meaning) in SPECULATOR_PARAMETERS.items():
         value = getattr(config, name)
-        
+
         if name in estimated:
             origin = (rf"estimated, Section~\ref{{sec:calibration}} "
                       f"(literature value {as_written(getattr(Config(), name))})")
@@ -634,14 +638,10 @@ def parameters_table(config, calibration, first_year, last_year):
 def fact_range(replications, column, data_value):
     samples, _ = complete_worlds(world_table(replications, column)["base"])
     low, high = np.percentile(samples[0], PERCENTILES)
-
-
     return float(samples[0].mean()), float(low), float(high), bool(low <= data_value <= high)
 
 
 def moments_table(calibration, replications, data, config):
-
-
     worlds = ((replications.configuration == "base") & ~replications.failed).sum()
     baseline_worlds = stacked("Mean over", f"{integer(worlds)} baseline", "worlds")
     header = row("Targeted moment", "Data", r"95\% interval", stacked("Model at", "estimates"), baseline_worlds)
@@ -649,11 +649,15 @@ def moments_table(calibration, replications, data, config):
     margin = stats.norm.ppf(0.975)
     body = []
 
-
     for name, empirical in calibration["empirical"].items():
         error = calibration["standard_errors"][name]
-
-        body.append(row(MOMENT_WORDS[name][1], number(empirical, 3), bracket(number(empirical - margin * error, 3), number(empirical + margin * error, 3)), number(calibration["simulated"][name], 3), number(world_mean(replications, name), 3)))
+        body.append(row(
+            MOMENT_WORDS[name][1],
+            number(empirical, 3),
+            bracket(number(empirical - margin * error, 3), number(empirical + margin * error, 3)),
+            number(calibration["simulated"][name], 3),
+            number(world_mean(replications, name), 3),
+        ))
 
     percentiles = f"{PERCENTILES[0]}th--{PERCENTILES[1]}th"
     body += [r"\midrule", row("Fact not targeted", "Data", stacked("Baseline worlds,", percentiles, "percentile"), stacked("Data", "inside"), baseline_worlds), r"\midrule"]
@@ -667,8 +671,6 @@ def moments_table(calibration, replications, data, config):
     )
 
     for column, key, decimals, label in facts:
-
-
         mean, low, high, inside = fact_range(replications, column, data[key])
         body.append(row(label, number(data[key], decimals), bracket(number(low, decimals), number(high, decimals)), yes_no(inside), number(mean, decimals)))
 
@@ -678,7 +680,6 @@ def moments_table(calibration, replications, data, config):
 def conclusion(test, smallest_effect):
     decision = "rejected" if test["rejected"] else "not rejected"
     band = points(smallest_effect)
-
 
     places = {
         "above": f"above {band}",
@@ -712,15 +713,16 @@ def tests_table(tests):
 
     body = []
 
-
     for name, (label, hypothesis, method, effect) in hypotheses.items():
         test = tests[name]
         interval = bracket(points(test["ci_low"]), points(test["ci_high"]))
-
         estimate = rf"{effect}\newline {mbox(points(test[EFFECT_SIZES[name]]))} {mbox(interval)}"
-
-
-        body.append(row(label, hypothesis, f"{method}: {statistics[name]}", p_value(test["p_value"]), p_value(test["holm_p_value"]), estimate, integer(test["n"]), conclusion(test, tests["smallest_effect_of_interest"])))
+        body.append(row(
+            label, hypothesis, f"{method}: {statistics[name]}",
+            p_value(test["p_value"]), p_value(test["holm_p_value"]),
+            estimate, integer(test["n"]),
+            conclusion(test, tests["smallest_effect_of_interest"]),
+        ))
 
     columns = ("@{}l" + text_column("2.4cm") + text_column("3.3cm") + "rr" + text_column("3.2cm") + "r" + text_column("2cm") + "@{}")
     return tabular(columns, header, body)
@@ -731,12 +733,10 @@ def sensitivity_table(tests):
 
     body = [panel("Number of end-users", 7)]
 
-
     for level in tests["sensitivity_market_size"]:
         body.append(row(integer(level["level"]), points(level["mean"]), bracket(points(level["ci_low"]), points(level["ci_high"])), integer(level["n"]), yes_no(level["above_zero"]), prediction(level["predicted_trailing"]), prediction(level["predicted_vix"])))
 
     body += [r"\addlinespace", panel("Cost of a hedge trade, basis points", 7)]
-
 
     for level in tests["sensitivity_costs"]:
         body.append(row(integer(level["level"]), points(level["mean"]), bracket(points(level["ci_low"]), points(level["ci_high"])), integer(level["n"]), yes_no(level["above_zero"]), "", ""))
@@ -748,7 +748,6 @@ def validation_table(checks):
     header = row("Path", "End-users", stacked("Cost,", "bp"), "Quantity", "Measured", stacked("Known", "answer"), stacked("Difference", r"(95\% interval)"))
 
     body = []
-
 
     for check in checks.values():
         difference = (f"{number(check['difference'], 2)} "
@@ -778,16 +777,12 @@ def code_map_table():
 
     figure_rows = [row(rf"Figure~\ref{{fig:{name}}}", code(name), files_read(paths))
                    for name, paths in FIGURE_SOURCES.items()]
-    
     table_rows = [row(rf"Table~\ref{{tab:{name}}}", code(function), files_read(paths))
                   for name, function, paths in tables]
-    
     body = [panel(r"Figures, \texttt{analysis/figures.py}", 3), *figure_rows, r"\addlinespace",
             panel(r"Tables, \texttt{analysis/report\_numbers.py}", 3), *table_rows]
 
     columns = "@{}l" + text_column("4.2cm") + text_column("10.4cm") + "@{}"
-
-
     return tabular(columns, header, body)
 
 
@@ -835,7 +830,6 @@ def write_all(results=RESULTS, output=GENERATED):
     }
 
     output.mkdir(parents=True, exist_ok=True)
-    
     for name, text in files.items():
         (output / f"{name}.tex").write_text(text)
 
