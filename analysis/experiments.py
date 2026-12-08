@@ -158,6 +158,7 @@ def save_paths(table, worlds):
 
 
 def run_all(worlds=WORLDS, processes=None):
+    RESULTS.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame(run_configurations(list(CONFIGURATIONS), worlds, processes))
     table.to_csv(RESULTS / REPLICATIONS_FILE, index=False)
     save_paths(table, worlds)

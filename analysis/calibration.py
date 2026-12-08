@@ -260,6 +260,7 @@ def calibrate():
     }
 
 
+    RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / CALIBRATION_FILE).write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
     return result

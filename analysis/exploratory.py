@@ -38,12 +38,15 @@ def gap_measures(log, config):
 def amplification_measures(log, config):
     after = log.iloc[config.burn_in:]
     orders = after.net_order.to_numpy()
-    amplification = 1 / (1 - after.feedback_ratio.to_numpy()) ** 2
+    ratios = after.feedback_ratio.to_numpy()
+    valid = ratios < 1
+    amplification = 1 / (1 - ratios[valid]) ** 2
+    valid_orders = orders[valid]
 
     return {
         "return_variance": float(np.mean(after.log_return.to_numpy() ** 2)),
         "order_variance": float(np.mean((orders / config.depth) ** 2)),
-        "weighted_amplification": float(np.sum(orders ** 2 * amplification) / np.sum(orders ** 2)),
+        "weighted_amplification": float(np.sum(valid_orders ** 2 * amplification) / np.sum(valid_orders ** 2)),
     }
 
 
@@ -91,9 +94,9 @@ def summarise_measures(table):
 
 
 def run_exploratory():
+    RESULTS.mkdir(parents=True, exist_ok=True)
     summary = summarise_measures(measure_table())
     (RESULTS / EXPLORATORY_FILE).write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
-
 
     return summary
 

@@ -178,6 +178,7 @@ def check_table(worlds):
 
 
 if __name__ == "__main__":
+    RESULTS.mkdir(parents=True, exist_ok=True)
     worlds = run_worlds()
     worlds.to_csv(RESULTS / VALIDATION_FILE, index=False)
     

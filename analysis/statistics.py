@@ -377,6 +377,7 @@ def run_tests(results=RESULTS):
     }
 
 
+    results.mkdir(parents=True, exist_ok=True)
     (results / TESTS_FILE).write_text(json.dumps(tests, indent=2, allow_nan=False) + "\n")
 
     return tests
