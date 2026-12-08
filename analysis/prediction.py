@@ -55,6 +55,9 @@ def predicted_footprint(issues, feedback, squared_returns, strength, sign):
         weighted += scale * np.sum(exposure * amplification)
         plain += scale * np.sum(exposure) * amplification.mean()
 
+    if plain == 0.0:
+        return float("nan"), dropped
+
     return weighted / plain - 1.0, dropped
 
 
@@ -109,6 +112,7 @@ def prediction_table():
 
 
 if __name__ == "__main__":
+    RESULTS.mkdir(parents=True, exist_ok=True)
     table = prediction_table()
     table.to_csv(RESULTS / PREDICTION_FILE, index=False)
     print(table.to_string(index=False, float_format="{:.4f}".format))
