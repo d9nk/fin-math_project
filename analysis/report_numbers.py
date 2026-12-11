@@ -9,6 +9,7 @@ from scipy import stats
 from analysis.calibration import (BLOCK_MOMENTS, COARSE_HALF_WIDTH, COARSE_POINTS, FINE_HALF_WIDTH, FINE_POINTS, GRID_MOVES, MOMENTS_ALLOWED_OFF, RESAMPLES, RUNS, SAMPLE_DAYS, TOLERANCE_IN_ERRORS)
 from analysis.experiments import COST_BASIS_POINTS, END_USERS, REPLICATIONS_FILE
 from analysis.exploratory import EXPLORATORY_FILE
+from analysis.garch import GARCH_FILE
 from analysis.prediction import PREDICTION_FILE
 from analysis.statistics import (BOOTSTRAP_RESAMPLES, EFFECT_SIZES, TESTS_FILE, complete_worlds, mean_and_interval, world_table)
 from analysis.stylized_facts import ACF_LAGS, HILL_TAIL, SUMMARY_FILE, load_returns
@@ -478,6 +479,21 @@ def secondary_numbers(tests, data, exploratory, replications):
     }
 
 
+def garch_numbers(garch):
+    estimates = garch["estimates"]
+    effect = garch["footprint"]
+
+    return {
+        "garchAlpha": number(estimates["alpha"], 3),
+        "garchBeta": number(estimates["beta"], 3),
+        "garchPersistence": number(estimates["alpha"] + estimates["beta"], 3),
+        "garchGapImpactOn": points(garch["gap_impact_on"]),
+        "garchGapImpactOff": points(garch["gap_impact_off"]),
+        **interval_numbers("garchFootprint", effect),
+        "garchFootprintWorlds": integer(effect["n"]),
+    }
+
+
 def numbers_file(macro_groups):
     blocks = ["\n".join(rf"\newcommand{{\{name}}}{{{value}}}" for name, value in group.items())
               for group in macro_groups]
@@ -569,7 +585,7 @@ def option_rows(config):
         ("longest window", "upper bound of $w_i$", integer(config.window_high),
          "design: as for the shortest window"),
         ("$n_0$", "pseudo-issues in the learning rule", integer(config.prior_issues),
-         r"design, fixed during validation (\texttt{results/validation\_notes.md})"),
+         r"design, fixed during validation (Section~\ref{sec:verification})"),
         (r"$\kappa$", "one-way cost rate of a hedge trade", as_written(config.cost_rate),
          f"design: baseline level; varied {min(COST_BASIS_POINTS)}--{max(COST_BASIS_POINTS)} basis points "
          "in the sensitivity analysis"),
@@ -792,6 +808,7 @@ def read_results(results):
         "calibration": json.loads((results / CALIBRATION_FILE).read_text()),
         "data": json.loads((results / SUMMARY_FILE).read_text()),
         "exploratory": json.loads((results / EXPLORATORY_FILE).read_text()),
+        "garch": json.loads((results / GARCH_FILE).read_text()),
         "replications": pd.read_csv(results / REPLICATIONS_FILE),
         "validation": pd.read_csv(results / VALIDATION_FILE),
         "prediction": pd.read_csv(results / PREDICTION_FILE),
@@ -817,6 +834,7 @@ def write_all(results=RESULTS, output=GENERATED):
         hypothesis_numbers(inputs["tests"], inputs["replications"]),
         sensitivity_numbers(inputs["tests"]),
         secondary_numbers(inputs["tests"], inputs["data"], inputs["exploratory"], inputs["replications"]),
+        garch_numbers(inputs["garch"]),
     ]
 
     files = {

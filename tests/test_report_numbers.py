@@ -154,6 +154,14 @@ def build_synthetic_inputs(tmp_path, monkeypatch, nelder_mead=None, multiple_roo
         },
     }
     (results_dir / "exploratory.json").write_text(json.dumps(exploratory) + "\n")
+
+    garch = {
+        "estimates": {"alpha": 0.1, "beta": 0.85},
+        "gap_impact_on": 0.03,
+        "gap_impact_off": 0.01,
+        "footprint": {"mean": 0.02, "ci_low": 0.01, "ci_high": 0.03, "n": 32},
+    }
+    (results_dir / "garch.json").write_text(json.dumps(garch) + "\n")
     return results_dir
 
 
@@ -177,3 +185,4 @@ def test_write_all_handles_optional_nelder_mead_zero_roots_and_dropped_predictio
     assert r"\newcommand{\runUsersEightyFourMultipleRootShare}{0}" in numbers_tex
     assert r"\newcommand{\hOneRatioToPredictedHigh}{---}" in numbers_tex
     assert r"\newcommand{\hThreePredictedRatioLow}{---}" in numbers_tex
+    assert r"\newcommand{\garchFootprintMean}{2.00}" in numbers_tex
