@@ -1,6 +1,7 @@
 PYTHON ?= python3
 
-.PHONY: data summary validate calibrate predict experiments exploratory statistics figures numbers test all
+.PHONY: data summary validate calibrate predict experiments exploratory statistics garch figures numbers test all
+.NOTPARALLEL:
 
 data:
 	$(PYTHON) -m data.download
@@ -26,6 +27,9 @@ exploratory:
 statistics:
 	$(PYTHON) -m analysis.statistics
 
+garch:
+	$(PYTHON) -m analysis.garch
+
 figures:
 	$(PYTHON) -m analysis.figures
 
@@ -35,4 +39,4 @@ numbers:
 test:
 	$(PYTHON) -m pytest
 
-all: data summary validate calibrate predict experiments exploratory statistics figures numbers
+all: data summary validate calibrate predict experiments exploratory statistics garch figures numbers
