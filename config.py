@@ -46,6 +46,10 @@ class Config:
     reference_open_interest: int = 1008
     reference_volatility: float = 0.194
 
+    dealer_forecast: str = "window"
+    garch_alpha: float = 0.0
+    garch_beta: float = 0.0
+
     def __post_init__(self):
         if self.end_user_side not in ("buy", "write"):
             raise ValueError(f"end_user_side must be 'buy' or 'write', got {self.end_user_side!r}")
@@ -55,6 +59,11 @@ class Config:
             raise ValueError("market_open must leave room for the longest forecast window")
         if self.open_interest % self.live_issues != 0 or (2 * self.lots_per_issue) % self.dealers != 0:
             raise ValueError("the lots of an issue must divide evenly among half of the dealers")
+
+        if self.dealer_forecast not in ("window", "garch"):
+            raise ValueError(f"dealer_forecast must be 'window' or 'garch', got {self.dealer_forecast!r}")
+        if min(self.garch_alpha, self.garch_beta) < 0 or self.garch_alpha + self.garch_beta >= 1:
+            raise ValueError("garch_alpha and garch_beta must be non-negative and sum to less than one")
 
     @property
     def speculators(self):

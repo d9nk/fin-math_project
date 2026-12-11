@@ -3,6 +3,7 @@ import pandas as pd
 
 from analysis.stylized_facts import forward_realised_variance, relative_gap
 from model.clearing import clear_log_price
+from model.garch import GarchDealers
 from model.option_book import OptionBook
 from model.option_market import Dealers, EndUsers, clearing_quote
 from model.speculators import Speculators
@@ -112,6 +113,15 @@ def hold_auction(day, price, history, dealers, end_users, book, config):
     return {"implied_variance": variance, "issue_lots": dealer_lots.sum()}
 
 
+def make_dealers(config, rng):
+    arguments = (config.dealers, config.window_low, config.window_high, config.prior_issues, rng, config.days_per_year)
+
+    if config.dealer_forecast == "garch":
+        return GarchDealers(config.garch_alpha, config.garch_beta, config.option_days, *arguments)
+
+    return Dealers(*arguments)
+
+
 def simulate(config, seed, prices=None, amplification=None):
     if prices is not None and len(prices) != config.steps + 1:
         raise ValueError(f"{config.steps} days need {config.steps + 1} prices, got {len(prices)}")
@@ -120,7 +130,7 @@ def simulate(config, seed, prices=None, amplification=None):
 
     spot_seed, dealer_seed = np.random.SeedSequence(seed).spawn(2)
     speculators = Speculators(config, np.random.default_rng(spot_seed))
-    dealers = Dealers(config.dealers, config.window_low, config.window_high, config.prior_issues, np.random.default_rng(dealer_seed), config.days_per_year)
+    dealers = make_dealers(config, np.random.default_rng(dealer_seed))
 
 
     end_users = EndUsers(config.end_users, config.lots_per_user, config.option_days, config.issue_every)
