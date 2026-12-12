@@ -1,0 +1,26 @@
+{
+  "number_of_returns": 6538,
+  "daily_standard_deviation": 0.01221502405263502,
+  "excess_kurtosis": 10.62457632567776,
+  "moments": {
+    "mean_abs": 0.80692435671652,
+    "ac1": -0.09975180487323826,
+    "hill": 2.8112967448674056,
+    "acf_1": 0.3316574604231799,
+    "acf_5": 0.3339603751573814,
+    "acf_10": 0.29367099258525947,
+    "acf_25": 0.188368197817772,
+    "acf_50": 0.1326229429219378,
+    "acf_100": 0.08810964162449281
+  },
+  "mean_vix": 0.19852187787664927,
+  "mean_forward_realised_volatility": 0.16310374600734628,
+  "relative_gap": 0.23484925126718226,
+  "relative_gap_non_overlapping": 0.24954145328819344,
+  "relative_gap_low": 0.05261282586173363,
+  "relative_gap_high": 0.47109412236424364,
+  "share_of_days_vix_above_realised": 0.8301626265725682,
+  "mean_absolute_to_standard_deviation": 0.6605998917721743,
+  "mean_absolute_to_standard_deviation_monthly": 0.7154842313915553,
+  "leverage_effect": -0.12352428069154826
+}

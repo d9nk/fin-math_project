@@ -1,0 +1,2366 @@
+{
+  "estimates": {
+    "fundamentalist_noise": 0.030305050853823238,
+    "chartist_noise": 3.508902939767913,
+    "herding": 2.590696742147395,
+    "misalignment": 20.64792507993653
+  },
+  "estimated_parameters": [
+    "fundamentalist_noise",
+    "chartist_noise",
+    "herding",
+    "misalignment"
+  ],
+  "empirical": {
+    "mean_abs": 0.80692435671652,
+    "ac1": -0.09975180487323826,
+    "hill": 2.8112967448674056,
+    "acf_1": 0.3316574604231799,
+    "acf_5": 0.3339603751573814,
+    "acf_10": 0.29367099258525947,
+    "acf_25": 0.188368197817772,
+    "acf_50": 0.1326229429219378,
+    "acf_100": 0.08810964162449281
+  },
+  "simulated": {
+    "mean_abs": 0.7741646849774402,
+    "ac1": 0.0014142257537309725,
+    "hill": 2.9436583993690273,
+    "acf_1": 0.25024871378295743,
+    "acf_5": 0.23801457433305484,
+    "acf_10": 0.21768901263673088,
+    "acf_25": 0.16873785642456735,
+    "acf_50": 0.11816726627011356,
+    "acf_100": 0.07491102015724187
+  },
+  "standard_errors": {
+    "mean_abs": 0.06877105386571992,
+    "ac1": 0.035437968339644896,
+    "hill": 0.38555197378142064,
+    "acf_1": 0.05901849115798487,
+    "acf_5": 0.05560499846079073,
+    "acf_10": 0.04412412279336348,
+    "acf_25": 0.037213188774568605,
+    "acf_50": 0.03506428175288958,
+    "acf_100": 0.03952935966950168
+  },
+  "distance": 16.89929829780954,
+  "moments_off": [],
+  "grids": [
+    {
+      "centre": [
+        0.758,
+        2.087
+      ],
+      "half_width": 0.5,
+      "points": 9,
+      "distances": [
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 1.0435,
+          "distance": 185.2685329990442,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 1.304375,
+          "distance": 146.39111187011616,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 114.75982890932724,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 92.03339270173592,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 2.087,
+          "distance": 76.31357065835631,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 2.347875,
+          "distance": 63.98785578652998,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 2.60875,
+          "distance": 54.581379589785286,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 2.869625,
+          "distance": 47.97691603939521,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 43.546514120267666,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 1.0435,
+          "distance": 195.3694697387305,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 1.304375,
+          "distance": 157.75962586232643,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 124.70491617542007,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 100.37570929170464,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 2.087,
+          "distance": 82.8669726545738,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 2.347875,
+          "distance": 68.95587080041305,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 2.60875,
+          "distance": 60.413670402768,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 2.869625,
+          "distance": 53.38381790504547,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 48.91680328362949,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 1.0435,
+          "distance": 214.1610778365891,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 1.304375,
+          "distance": 171.78608433112197,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 137.83995347256132,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 111.15199901743726,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 2.087,
+          "distance": 92.09039576791272,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 2.347875,
+          "distance": 77.53180821526529,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 2.60875,
+          "distance": 68.47812499421805,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 2.869625,
+          "distance": 59.95098664428561,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 54.406450406124165,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 1.0435,
+          "distance": 225.07575035443006,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 1.304375,
+          "distance": 189.36426531073857,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 153.51967237803356,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 126.56812882983775,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 2.087,
+          "distance": 103.5996513238536,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 2.347875,
+          "distance": 87.67709734462373,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 2.60875,
+          "distance": 75.3311886713015,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 2.869625,
+          "distance": 69.33303477677934,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.66325,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 64.35144420711666,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 1.0435,
+          "distance": 235.6016329656492,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 1.304375,
+          "distance": 205.3658820810449,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 173.41002718380872,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 147.05285789443556,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 2.087,
+          "distance": 120.86007094617273,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 2.347875,
+          "distance": 101.70917416863576,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 2.60875,
+          "distance": 89.36021974422864,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 2.869625,
+          "distance": 79.67965556883019,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.758,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 74.84773451756352,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 1.0435,
+          "distance": 239.16292486904445,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 1.304375,
+          "distance": 220.09481409360077,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 194.06952731813524,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 164.6085967054854,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 2.087,
+          "distance": 140.98329970382756,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 2.347875,
+          "distance": 120.40652895092998,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 2.60875,
+          "distance": 106.88120607203759,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 2.869625,
+          "distance": 95.0653406053503,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.85275,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 87.75224502332894,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 1.0435,
+          "distance": 236.48228124131617,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 1.304375,
+          "distance": 229.50134096945604,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 208.25917714499016,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 182.42448935250872,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 2.087,
+          "distance": 160.53687872931326,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 2.347875,
+          "distance": 139.91834308566843,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 2.60875,
+          "distance": 124.86367807176913,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 2.869625,
+          "distance": 114.00422822351173,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.9475,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 104.19806323304327,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 1.0435,
+          "distance": 227.6881733787723,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 1.304375,
+          "distance": 229.85832024805757,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 217.44382943963052,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 200.3992320633899,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 2.087,
+          "distance": 179.56247497846056,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 2.347875,
+          "distance": 160.6073734828384,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 2.60875,
+          "distance": 144.96077718948533,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 2.869625,
+          "distance": 132.38208876487684,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.0422500000000001,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 121.69245510470846,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 1.0435,
+          "distance": 220.23323058693322,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 1.304375,
+          "distance": 229.3774609537,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 227.6692404749432,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 1.8261250000000002,
+          "distance": 212.12363431770504,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 2.087,
+          "distance": 194.95545173081436,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 2.347875,
+          "distance": 179.24145377021856,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 2.60875,
+          "distance": 164.6968676419003,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 2.869625,
+          "distance": 152.35219474615627,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 1.137,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 141.9860503897368,
+          "failed_runs": 0
+        }
+      ]
+    },
+    {
+      "centre": [
+        0.379,
+        3.1305000000000005
+      ],
+      "half_width": 0.5,
+      "points": 9,
+      "distances": [
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 99.94665700875285,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 72.94296516252231,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 2.347875,
+          "distance": 56.289589882861435,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 44.01046029343255,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 36.307541704678144,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 33.8634086496828,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 3.913125000000001,
+          "distance": 32.95422194977072,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 4.304437500000001,
+          "distance": 33.4957920637453,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 4.69575,
+          "distance": 33.656155229961264,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 103.24919697484226,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 74.38816624825716,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 2.347875,
+          "distance": 57.977659336275934,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 46.5445242137447,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 38.378590229611426,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 34.48744001772502,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 3.913125000000001,
+          "distance": 34.00969892807243,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 4.304437500000001,
+          "distance": 35.030349271788054,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 4.69575,
+          "distance": 36.037713538310605,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 106.31127146908541,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 77.31348142414774,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 2.347875,
+          "distance": 58.71359767134828,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 48.09565131898675,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 39.84654694960266,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 36.57444274329899,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 3.913125000000001,
+          "distance": 35.7493168340314,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 4.304437500000001,
+          "distance": 35.97205330135671,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 4.69575,
+          "distance": 38.262179981667494,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 110.87918730299648,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 80.54669824635076,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 2.347875,
+          "distance": 60.597036583557,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 49.045476063990705,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 41.80177092923223,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 37.86930720338467,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 3.913125000000001,
+          "distance": 36.97277429821454,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 4.304437500000001,
+          "distance": 38.70663967392782,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.331625,
+          "chartist_noise": 4.69575,
+          "distance": 42.10020735810195,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 114.75982890932724,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 84.36989927921891,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 2.347875,
+          "distance": 63.98785578652998,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 50.82068829164786,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 43.546514120267666,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 39.66157045294982,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 3.913125000000001,
+          "distance": 37.58575868477093,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 4.304437500000001,
+          "distance": 39.42101554648128,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.379,
+          "chartist_noise": 4.69575,
+          "distance": 43.1580094725036,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 119.89744687403694,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 87.4449149905083,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 2.347875,
+          "distance": 66.38276334401222,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 52.70321708567023,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 45.906361555523745,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 40.9352550382516,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 3.913125000000001,
+          "distance": 39.1768881272205,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 4.304437500000001,
+          "distance": 39.66811660040375,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.426375,
+          "chartist_noise": 4.69575,
+          "distance": 43.88229096912499,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 124.70491617542007,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 91.05479853935293,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 2.347875,
+          "distance": 68.95587080041305,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 55.585524635650046,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 48.91680328362949,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 43.15369398997786,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 3.913125000000001,
+          "distance": 41.79595955940354,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 4.304437500000001,
+          "distance": 41.71315361847682,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.47375,
+          "chartist_noise": 4.69575,
+          "distance": 45.81387732505419,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 131.46765039300777,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 96.04137561395909,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 2.347875,
+          "distance": 74.3359377530683,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 59.27745991007516,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 51.84732665137564,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 46.104324773184565,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 3.913125000000001,
+          "distance": 44.38056093055421,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 4.304437500000001,
+          "distance": 45.04199156467068,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5211250000000001,
+          "chartist_noise": 4.69575,
+          "distance": 49.31386320145425,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 1.5652500000000003,
+          "distance": 137.83995347256132,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 101.62384410386744,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 2.347875,
+          "distance": 77.53180821526529,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 2.7391875000000003,
+          "distance": 63.606123185710025,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 3.1305000000000005,
+          "distance": 54.406450406124165,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 3.5218125000000007,
+          "distance": 49.78619900078061,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 3.913125000000001,
+          "distance": 47.569956389312196,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 4.304437500000001,
+          "distance": 48.46250165402283,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.5685,
+          "chartist_noise": 4.69575,
+          "distance": 50.41812243629451,
+          "failed_runs": 0
+        }
+      ]
+    },
+    {
+      "centre": [
+        0.1895,
+        3.913125000000001
+      ],
+      "half_width": 0.5,
+      "points": 9,
+      "distances": [
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 68.37811020167501,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 49.228477976307616,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 38.28186611967853,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 31.879224355331615,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 3.913125000000001,
+          "distance": 30.106174842949788,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.60258314230619,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 4.891406250000001,
+          "distance": 32.393257121446396,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 5.380546875000001,
+          "distance": 39.65435507197215,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 5.869687500000001,
+          "distance": 46.14087711298337,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 69.27323977245788,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 49.360857352310866,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 38.278381997953225,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 32.201617643085775,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 3.913125000000001,
+          "distance": 30.401502816638956,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 4.402265625000001,
+          "distance": 31.31424021941532,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 4.891406250000001,
+          "distance": 32.7970759460569,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 5.380546875000001,
+          "distance": 40.699712974443486,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 5.869687500000001,
+          "distance": 46.98174742559155,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 71.30486974278034,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 50.34377040193345,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 37.269992797549676,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 33.45418794866296,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 3.913125000000001,
+          "distance": 30.891533849039135,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 4.402265625000001,
+          "distance": 31.594473353911532,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 4.891406250000001,
+          "distance": 34.52083945960859,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 5.380546875000001,
+          "distance": 41.41138970886794,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 5.869687500000001,
+          "distance": 48.00469705820134,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 72.64180203650078,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 51.99204537873838,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 38.50177903201359,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 33.85881645190375,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 3.913125000000001,
+          "distance": 31.816359715893284,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 4.402265625000001,
+          "distance": 32.54841937120287,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 4.891406250000001,
+          "distance": 35.54136266309361,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 5.380546875000001,
+          "distance": 41.86162967554326,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1658125,
+          "chartist_noise": 5.869687500000001,
+          "distance": 48.419934596098244,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 72.94296516252231,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 53.69484493496618,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 40.749693184356474,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 34.43629079841258,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 3.913125000000001,
+          "distance": 32.95422194977072,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 4.402265625000001,
+          "distance": 33.47374753813115,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 4.891406250000001,
+          "distance": 36.264277139066955,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 5.380546875000001,
+          "distance": 42.48705348371153,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1895,
+          "chartist_noise": 5.869687500000001,
+          "distance": 49.27313446196296,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 74.1038357096269,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 54.77469187261992,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 41.75968728056151,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 35.106196512383505,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 3.913125000000001,
+          "distance": 33.50457491468475,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 4.402265625000001,
+          "distance": 34.364290855695366,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 4.891406250000001,
+          "distance": 36.55554396178188,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 5.380546875000001,
+          "distance": 43.24070929536605,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.2131875,
+          "chartist_noise": 5.869687500000001,
+          "distance": 49.803289238605046,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 74.38816624825716,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 55.537653294111074,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 42.31151609838121,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 34.70668539433879,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 3.913125000000001,
+          "distance": 34.00969892807243,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 4.402265625000001,
+          "distance": 35.37810494996225,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 4.891406250000001,
+          "distance": 36.23728601393172,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 5.380546875000001,
+          "distance": 43.445450420967504,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.236875,
+          "chartist_noise": 5.869687500000001,
+          "distance": 50.32091912773652,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 76.5624675942431,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 55.565266103550556,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 42.90137187391418,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 36.30185467085385,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 3.913125000000001,
+          "distance": 35.66932184113514,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 4.402265625000001,
+          "distance": 36.4116945579045,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 4.891406250000001,
+          "distance": 38.10676629836961,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 5.380546875000001,
+          "distance": 44.19103189615746,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.26056250000000003,
+          "chartist_noise": 5.869687500000001,
+          "distance": 50.905802041340074,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 1.9565625000000004,
+          "distance": 77.31348142414774,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 2.4457031250000005,
+          "distance": 55.60055595035948,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 2.9348437500000006,
+          "distance": 43.24784107628591,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 3.4239843750000007,
+          "distance": 36.89033197379865,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 3.913125000000001,
+          "distance": 35.7493168340314,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 4.402265625000001,
+          "distance": 37.72307841191148,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 4.891406250000001,
+          "distance": 38.74576789254482,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 5.380546875000001,
+          "distance": 44.386759225921,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.28425,
+          "chartist_noise": 5.869687500000001,
+          "distance": 51.637190044549044,
+          "failed_runs": 0
+        }
+      ]
+    },
+    {
+      "centre": [
+        0.09475,
+        4.402265625000001
+      ],
+      "half_width": 0.5,
+      "points": 9,
+      "distances": [
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 58.5915116071953,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 40.69494668384784,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 32.05147259382625,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.95918629833057,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.014294021561945,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.93406449547424,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 5.502832031250001,
+          "distance": 39.52586326517015,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 6.053115234375001,
+          "distance": 47.384864106606976,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 6.603398437500001,
+          "distance": 55.770493760004406,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 58.72699332620755,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 40.91679471567169,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 32.38965354621183,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.91407517883678,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.41232695089984,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.52020619549323,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 5.502832031250001,
+          "distance": 40.12301884478236,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 6.053115234375001,
+          "distance": 47.8516877666981,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05921875,
+          "chartist_noise": 6.603398437500001,
+          "distance": 55.683114294030844,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 58.10572321624364,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 41.27305904956588,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 32.543237310212625,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 30.350919243330978,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.855300668535662,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 4.952548828125001,
+          "distance": 32.7978493059265,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 5.502832031250001,
+          "distance": 40.02896572770738,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 6.053115234375001,
+          "distance": 48.21801375099642,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.0710625,
+          "chartist_noise": 6.603398437500001,
+          "distance": 56.24724041123729,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 58.10804811554135,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 41.505003439619685,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 32.33480415828304,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.885535971462897,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.91668349214732,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 4.952548828125001,
+          "distance": 32.99219356809729,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 5.502832031250001,
+          "distance": 40.874177203017496,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 6.053115234375001,
+          "distance": 49.16512932403721,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.08290625,
+          "chartist_noise": 6.603398437500001,
+          "distance": 56.35147783860141,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 58.14658846497365,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 42.393309284343765,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 32.443486270759934,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 30.12569326503025,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.60258314230619,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 4.952548828125001,
+          "distance": 33.269075943251586,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 5.502832031250001,
+          "distance": 41.12960118437298,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 6.053115234375001,
+          "distance": 49.10339820893336,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.09475,
+          "chartist_noise": 6.603398437500001,
+          "distance": 56.677501690400234,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 58.83957574333397,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 41.71713002797177,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 32.94845237833866,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 30.545964090721807,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 4.402265625000001,
+          "distance": 30.113269377638748,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 4.952548828125001,
+          "distance": 33.68798759529017,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 5.502832031250001,
+          "distance": 41.64087312039853,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 6.053115234375001,
+          "distance": 49.59467104939514,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.10659375,
+          "chartist_noise": 6.603398437500001,
+          "distance": 59.62644820144786,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 59.20803378311589,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 41.41765093361151,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 33.409965762121324,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 30.367234757360862,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 4.402265625000001,
+          "distance": 31.31424021941532,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 4.952548828125001,
+          "distance": 34.62144958826584,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 5.502832031250001,
+          "distance": 42.25214954219598,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 6.053115234375001,
+          "distance": 50.06209414546704,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.1184375,
+          "chartist_noise": 6.603398437500001,
+          "distance": 57.31349105683891,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 60.084125566397,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 41.39852726316637,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 33.62374583233668,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 30.82352354871214,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 4.402265625000001,
+          "distance": 31.39364836434701,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 4.952548828125001,
+          "distance": 33.792713589862146,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 5.502832031250001,
+          "distance": 42.88041538052779,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 6.053115234375001,
+          "distance": 50.319019867805814,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.13028125000000002,
+          "chartist_noise": 6.603398437500001,
+          "distance": 58.1054319617314,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 2.2011328125000005,
+          "distance": 60.065197838997335,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 2.7514160156250007,
+          "distance": 41.61241051732243,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 3.3016992187500005,
+          "distance": 33.264765551345185,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 31.104148269259042,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 4.402265625000001,
+          "distance": 31.594473353911532,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 4.952548828125001,
+          "distance": 35.550328124418314,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 5.502832031250001,
+          "distance": 43.13193344253363,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 6.053115234375001,
+          "distance": 50.70371648974489,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.142125,
+          "chartist_noise": 6.603398437500001,
+          "distance": 58.07110015070975,
+          "failed_runs": 0
+        }
+      ]
+    },
+    {
+      "centre": [
+        0.047375,
+        4.402265625000001
+      ],
+      "half_width": 0.125,
+      "points": 7,
+      "distances": [
+        {
+          "fundamentalist_noise": 0.041453125,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.833959029982044,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.041453125,
+          "chartist_noise": 4.035410156250001,
+          "distance": 29.702412268469104,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.041453125,
+          "chartist_noise": 4.218837890625001,
+          "distance": 28.847098918626074,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.041453125,
+          "chartist_noise": 4.402265625000001,
+          "distance": 28.964327670112063,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.041453125,
+          "chartist_noise": 4.585693359375001,
+          "distance": 29.91763978445196,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.041453125,
+          "chartist_noise": 4.769121093750001,
+          "distance": 30.460721831712902,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.041453125,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.24278890971681,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04342708333333333,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.960688619719072,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04342708333333333,
+          "chartist_noise": 4.035410156250001,
+          "distance": 29.349949518795533,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04342708333333333,
+          "chartist_noise": 4.218837890625001,
+          "distance": 28.7339913144504,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04342708333333333,
+          "chartist_noise": 4.402265625000001,
+          "distance": 28.980663496891033,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04342708333333333,
+          "chartist_noise": 4.585693359375001,
+          "distance": 30.362826982229976,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04342708333333333,
+          "chartist_noise": 4.769121093750001,
+          "distance": 30.83162291064524,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04342708333333333,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.34069499177199,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04540104166666667,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 30.085456570340593,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04540104166666667,
+          "chartist_noise": 4.035410156250001,
+          "distance": 29.657407748618102,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04540104166666667,
+          "chartist_noise": 4.218837890625001,
+          "distance": 28.971447906353802,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04540104166666667,
+          "chartist_noise": 4.402265625000001,
+          "distance": 28.942594252382474,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04540104166666667,
+          "chartist_noise": 4.585693359375001,
+          "distance": 30.163515594832006,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04540104166666667,
+          "chartist_noise": 4.769121093750001,
+          "distance": 30.633864198183513,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04540104166666667,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.292444377833426,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.95918629833057,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.035410156250001,
+          "distance": 29.44614245807931,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.218837890625001,
+          "distance": 29.081062372846585,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.014294021561945,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.585693359375001,
+          "distance": 30.12404956661465,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.769121093750001,
+          "distance": 30.815897998850627,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.047375,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.93406449547424,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04934895833333334,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.948523844096403,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04934895833333334,
+          "chartist_noise": 4.035410156250001,
+          "distance": 29.51075773733342,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04934895833333334,
+          "chartist_noise": 4.218837890625001,
+          "distance": 28.9144240137304,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04934895833333334,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.336501677877884,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04934895833333334,
+          "chartist_noise": 4.585693359375001,
+          "distance": 30.13949107783465,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04934895833333334,
+          "chartist_noise": 4.769121093750001,
+          "distance": 30.627440600057813,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.04934895833333334,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.511877468944082,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05132291666666666,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 30.041722582663436,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05132291666666666,
+          "chartist_noise": 4.035410156250001,
+          "distance": 29.7674196486545,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05132291666666666,
+          "chartist_noise": 4.218837890625001,
+          "distance": 29.116319114637495,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05132291666666666,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.33794099465192,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05132291666666666,
+          "chartist_noise": 4.585693359375001,
+          "distance": 30.190047746081206,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05132291666666666,
+          "chartist_noise": 4.769121093750001,
+          "distance": 30.639942810170393,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.05132291666666666,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.31849537586552,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.053296875,
+          "chartist_noise": 3.8519824218750007,
+          "distance": 29.948502629543725,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.053296875,
+          "chartist_noise": 4.035410156250001,
+          "distance": 29.83768023815762,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.053296875,
+          "chartist_noise": 4.218837890625001,
+          "distance": 29.153552400346054,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.053296875,
+          "chartist_noise": 4.402265625000001,
+          "distance": 29.134334987940377,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.053296875,
+          "chartist_noise": 4.585693359375001,
+          "distance": 30.207294213881376,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.053296875,
+          "chartist_noise": 4.769121093750001,
+          "distance": 30.97079772398579,
+          "failed_runs": 0
+        },
+        {
+          "fundamentalist_noise": 0.053296875,
+          "chartist_noise": 4.952548828125001,
+          "distance": 31.486281450667295,
+          "failed_runs": 0
+        }
+      ]
+    }
+  ],
+  "edge_rule_exhausted": true,
+  "grid_optimum": {
+    "fundamentalist_noise": 0.04342708333333333,
+    "chartist_noise": 4.218837890625001,
+    "distance": 28.7339913144504,
+    "moments_off": [
+      "mean_abs",
+      "acf_5",
+      "acf_10"
+    ]
+  },
+  "nelder_mead": {
+    "start": {
+      "fundamentalist_noise": 0.04342708333333333,
+      "chartist_noise": 4.218837890625001,
+      "herding": 1.79,
+      "misalignment": 18.43
+    },
+    "evaluations": 144,
+    "converged": true,
+    "distance_before": 28.7339913144504,
+    "distance_after": 16.89929829780954,
+    "failed_runs": 0
+  },
+  "runs": 8,
+  "days": 6538,
+  "burn_in": 1260
+}
