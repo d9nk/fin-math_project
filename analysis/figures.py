@@ -15,12 +15,16 @@ from scipy import stats
 from analysis.calibration import GRID_PARAMETERS
 from analysis.experiments import (COST_BASIS_POINTS, COSTS_OFF, PATHS_FOLDER, REPLICATIONS_FILE, WRITE_COSTS_OFF, configuration)
 from analysis.exploratory import EXPLORATORY_FILE
+from analysis.garch import GARCH_FILE
 from analysis.report_numbers import PERCENTILES, SPECULATOR_PARAMETERS
 from analysis.statistics import (TESTS_FILE, complete_worlds, contrast, mean_and_interval, paired_differences, within_worlds, world_table)
 from analysis.stylized_facts import (ACF_LAGS, VIX_HORIZON_DAYS, autocorrelation, forward_realised_variance, load_returns, load_vix)
 from analysis.validation import (CHANGE_OF_THE_GAP, GAP, SIDE_NAMES, VALIDATION_FILE, WORLD_NAMES, known_answer_checks)
-from config import CALIBRATION_FILE, RESULTS, ROOT
-from model.simulation import analysed_auction_days
+from config import CALIBRATION_FILE, RESULTS, ROOT, Config
+from model.black_scholes import bs_gamma
+from model.garch import garch_variances
+from model.option_book import INTEREST_RATE
+from model.simulation import analysed_auction_days, issue_variances
 
 FIGURE_FOLDER = ROOT / "report" / "figures"
 FULL_WIDTH = 6.3
@@ -69,6 +73,8 @@ SECOND_REFERENCE = {**REFERENCE, "linestyle": ":"}
 PREDICTED_RANGE = {"facecolor": to_rgba(GREY, 0.15), "edgecolor": GREY, "linestyle": "--", "linewidth": 1}
 THIN_LINE = {"color": GREY, "linewidth": 0.6}
 GRID_MARKERS = "osD^v"
+DAYS_LEFT = 5
+GARCH_PERIOD = slice("2019-07", "2021-06")
 
 matplotlib.rcParams.update(STYLE)
 
@@ -170,7 +176,7 @@ def vix_against_realised(output=FIGURE_FOLDER):
     realised = forward_realised_variance(load_returns().reindex(vix.index), VIX_HORIZON_DAYS)
     starts = np.arange(0, len(vix), VIX_HORIZON_DAYS)
 
-    figure, axes = plt.subplots(layout="constrained")
+    figure, axes = plt.subplots(figsize=(FULL_WIDTH, 1.9), layout="constrained")
 
 
     axes.plot(vix.index[starts], 100 * vix.to_numpy()[starts], color=BLUE, label=f"VIX at the start of a {VIX_HORIZON_DAYS}-day period")
@@ -208,15 +214,89 @@ def validation_worlds(results=RESULTS, output=FIGURE_FOLDER):
     save(figure, output, "validation_worlds")
 
 
+def market_diagram(output=FIGURE_FOLDER):
+    config = Config()
+    figure, axes = plt.subplots(figsize=(FULL_WIDTH, 1.3), layout="constrained")
+
+    boxes = ((0.09, f"{config.speculators} speculators\nfundamentalists\nand chartists"),
+             (0.36, "stock market\none price a day"),
+             (0.66, f"{config.dealers} option dealers\nBlack-Scholes price\nand delta"),
+             (0.955, f"{config.end_users} end-users\nbuy one-month\noptions"))
+
+    for centre, label in boxes:
+        axes.text(centre, 0.5, label, ha="center", va="center", linespacing=1.4,
+                  bbox={"boxstyle": "round,pad=0.5", "facecolor": "white", "edgecolor": GREY})
+
+    arrows = ((0.185, 0.27, 0.5, NEAR_BLACK, "orders", 0.6),
+              (0.45, 0.55, 0.66, NEAR_BLACK, "price", 0.76),
+              (0.55, 0.45, 0.34, BLUE, "orders of the hedge\nswitched on or off", 0.02),
+              (0.77, 0.868, 0.5, NEAR_BLACK, "options", 0.6))
+
+    for tail, head, height, color, label, label_height in arrows:
+        axes.annotate("", xy=(head, height), xytext=(tail, height), arrowprops={"arrowstyle": "-|>", "color": color, "linewidth": 1.4})
+        axes.text((tail + head) / 2, label_height, label, ha="center", color=color)
+
+    axes.set_xlim(-0.01, 1.04)
+    axes.set_ylim(0, 0.87)
+    axes.axis("off")
+    save(figure, output, "market_diagram")
+
+
+def price_response(config, side, prices, strikes, days_left, lots):
+    years = days_left / config.days_per_year
+    gammas = bs_gamma(prices[:, None], strikes, INTEREST_RATE, config.reference_volatility, years)
+    feedback_ratio = side * config.contract_multiplier * prices * (gammas @ lots) / config.depth
+
+    return 1 / (1 - feedback_ratio)
+
+
+def hedging_and_gamma(results=RESULTS, output=FIGURE_FOLDER):
+    config, daily = configuration("base"), configuration("daily")
+    prices = np.linspace(92, 108, 161)
+
+    one_strike, one_expiry = np.array([100.0]), np.array([DAYS_LEFT])
+    book = np.array([config.open_interest])
+
+    live_days = np.arange(1, config.option_days)
+    closes = load_path(results, "daily").price.to_numpy()[:daily.burn_in]
+
+    strikes = closes[live_days - config.option_days - 1]
+    strikes = 100 * strikes / strikes[live_days == DAYS_LEFT]
+    lots = np.full(len(live_days), daily.lots_per_issue)
+
+    markets = (("H1: dealers sold,\none expiry date", price_response(config, 1, prices, one_strike, one_expiry, book)),
+               ("H2: dealers bought,\none expiry date", price_response(config, -1, prices, one_strike, one_expiry, book)),
+               ("H3: dealers sold,\na new issue every day", price_response(config, 1, prices, strikes, live_days, lots)))
+
+    weight = prices ** 2 * bs_gamma(prices, 100, INTEREST_RATE, config.reference_volatility, DAYS_LEFT / config.days_per_year)
+
+    figure, panels = plt.subplots(1, len(markets), sharey=True, figsize=(FULL_WIDTH, 2.2), layout="constrained")
+
+    for axes, (title, response) in zip(panels, markets):
+        shape = axes.fill_between(prices, 0.86, 0.86 + 0.2 * weight / weight.max(), color="#d9d9d9", linewidth=0,
+                                  label="weight of a move in the dealer's profit: gamma times the squared price (shape only)")
+        line, = axes.plot(prices, response, color=BLUE, linewidth=1.8, label="how far an order moves the price when dealers hedge")
+
+        axes.axhline(1, **THIN_LINE)
+        axes.set_title(title)
+        axes.set_xlabel("price of the stock, strike 100")
+        axes.grid(False)
+
+    panels[0].set_ylim(0.86, 1.14)
+    panels[0].set_ylabel("price move after an order,\n1 = without hedging")
+    figure.legend(handles=[line, shape], loc="outside lower center", ncols=1)
+    save(figure, output, "hedging_and_gamma")
+
+
 def stylized_facts(results=RESULTS, output=FIGURE_FOLDER):
     data = load_returns().to_numpy()
     model = load_path(results, "base").log_return.to_numpy()[configuration("base").burn_in:]
 
-    figure, (tail, memory) = plt.subplots(1, 2, layout="constrained")
+    figure, (tail, memory) = plt.subplots(1, 2, figsize=(FULL_WIDTH, 2.25), layout="constrained")
     handles = []
 
 
-    for returns, style, label in ((data, DATA_LINE, f"S&P 500, {len(data)} days"), (model, IMPACT_ON_LINE, f"model, world 0, {len(model)} days")):
+    for returns, style, label in ((data, DATA_LINE, f"S&P 500, {len(data):,} days"), (model, IMPACT_ON_LINE, f"model, world 0, {len(model):,} days")):
 
 
         standardised, shares = survival(returns)
@@ -229,8 +309,9 @@ def stylized_facts(results=RESULTS, output=FIGURE_FOLDER):
     tail.set_xscale("log")
     tail.set_yscale("log")
     plain_log_ticks(tail.xaxis)
+
     tail.set_xlabel("x, absolute return in standard deviations")
-    tail.set_ylabel("P(|r| / s ≥ x)")
+    tail.set_ylabel(r"$P(|r|/s \geq x)$")
 
     lags = np.arange(1, max(ACF_LAGS) + 1)
     absolute = np.abs(data)
@@ -240,7 +321,8 @@ def stylized_facts(results=RESULTS, output=FIGURE_FOLDER):
     samples, _ = complete_worlds(*[world_table(replications, f"acf_{lag}")["base"] for lag in ACF_LAGS])
     means = [sample.mean() for sample in samples]
     lows, highs = np.transpose([np.percentile(sample, PERCENTILES) for sample in samples])
-    percentiles = f"{PERCENTILES[0]}th–{PERCENTILES[1]}th percentile"
+
+    percentiles = f"{PERCENTILES[0]}th to {PERCENTILES[1]}th percentile"
     handles.append(draw_intervals(memory, ACF_LAGS, means, lows, highs, {**IMPACT_ON_POINTS, "linestyle": "none"}, label=f"model, {len(samples[0])} worlds: mean, {percentiles}"))
 
     memory.set_xlabel("lag, trading days")
@@ -249,6 +331,42 @@ def stylized_facts(results=RESULTS, output=FIGURE_FOLDER):
     figure.legend(handles=handles, loc="outside upper center", ncols=2)
     label_panels(tail, memory)
     save(figure, output, "stylized_facts")
+
+
+def one_world(results=RESULTS, output=FIGURE_FOLDER):
+    config = configuration("base")
+    first_auction = analysed_auction_days(config)[0]
+
+    days = np.arange(first_auction, first_auction + 3 * config.option_days + 1)
+    on, off = load_path(results, "base"), load_path(results, "no_impact")
+    implied, realised = issue_variances(on, config)
+    years = np.arange(len(implied)) * config.option_days / config.days_per_year
+
+    figure, (path, volatility) = plt.subplots(1, 2, layout="constrained")
+
+    path.plot(days - first_auction, on.price.to_numpy()[days - 1], **IMPACT_ON_LINE, label="hedging moves the price")
+    path.plot(days - first_auction, off.price.to_numpy()[days - 1], **IMPACT_OFF_LINE, label="hedging does not move it")
+
+    for expiry in range(1, 4):
+        path.axvline(expiry * config.option_days, **THIN_LINE)
+
+    low, high = path.get_ylim()
+    path.set_ylim(low, high + 0.35 * (high - low))
+
+    path.set_xlabel("trading days, vertical lines: expiry dates")
+    path.set_ylabel("price of the stock")
+    path.legend(loc="upper left")
+
+    volatility.plot(years, 100 * np.sqrt(implied), color=BLUE, label="at which the dealers sold")
+    volatility.plot(years, 100 * np.sqrt(realised), **DATA_LINE, label="realised until expiry")
+
+    volatility.set_xlabel("years after the burn-in")
+    volatility.set_ylabel("volatility, per cent a year")
+    volatility.set_ylim(0, 1.3 * 100 * np.sqrt(max(implied.max(), realised.max())))
+    volatility.legend(loc="upper right")
+
+    label_panels(path, volatility)
+    save(figure, output, "one_world")
 
 
 def expiry_cycle(results=RESULTS, output=FIGURE_FOLDER):
@@ -345,12 +463,61 @@ def footprint_test(results=RESULTS, output=FIGURE_FOLDER):
     save(figure, output, "footprint_test")
 
 
+def footprint_histograms(results=RESULTS, output=FIGURE_FOLDER):
+    tests = load_tests(results)
+    gaps = world_table(load_replications(results), "gap")
+
+    markets = (("end-users buy,\none expiry date", "base", "no_impact", tests["h1"]["mean_difference"]),
+               ("end-users write,\none expiry date", "write", "write_no_impact", tests["h2"]["hodges_lehmann"]),
+               ("end-users buy,\na new issue every day", "daily", "daily_no_impact", tests["h3"]["footprint_daily"]))
+
+    figure, panels = plt.subplots(len(markets), 1, sharex=True, sharey=True, figsize=(FULL_WIDTH, 1.9), layout="constrained")
+    bins = np.arange(-15, 15.5, 0.5)
+
+    for axes, (market, impact_on, impact_off, estimate) in zip(panels, markets):
+        footprints = 100 * paired_differences(*complete_worlds(gaps[impact_on], gaps[impact_off])[0])
+
+        axes.hist(footprints, bins=bins, color=BLUE, edgecolor="white", linewidth=0.5)
+        axes.axvline(0, color=NEAR_BLACK, linewidth=1)
+
+        side = 1 if estimate > 0 else -1
+        axes.annotate(f"{100 * estimate:+.2f}", (100 * estimate + 3.5 * side, 0.55), xycoords=("data", "axes fraction"),
+                      ha="center", fontsize=11)
+
+        axes.set_ylabel(market, rotation=0, ha="right", va="center")
+        axes.set_yticks([])
+        axes.spines["left"].set_visible(False)
+        axes.grid(False)
+
+    panels[-1].set_xlabel("change of the gap when hedging moves the price, percentage points of variance")
+
+    save(figure, output, "footprint_histograms")
+
+
 def draw_sensitivity(axes, rows, smallest_effect):
     levels = [row["level"] for row in rows]
     axes.set_ylabel("footprint,\npercentage points of variance")
 
 
     return [draw_intervals(axes, levels, *estimates_and_intervals(rows), IMPACT_ON_POINTS, label="footprint, 95% interval"), draw_smallest_effect(axes, smallest_effect)]
+
+
+def garch_volatility(results=RESULTS, output=FIGURE_FOLDER):
+    returns = load_returns()
+    estimates = json.loads((results / GARCH_FILE).read_text())["estimates"]
+    days_per_year = Config().days_per_year
+
+    variances = pd.Series(garch_variances(returns, **estimates)[:-1], index=returns.index)
+    window = returns.rolling(VIX_HORIZON_DAYS).std()
+
+    figure, axes = plt.subplots(layout="constrained")
+
+    axes.plot(100 * np.sqrt(days_per_year) * window[GARCH_PERIOD], color=ORANGE, linestyle="--", label=f"window of the last {VIX_HORIZON_DAYS} days")
+    axes.plot(100 * np.sqrt(days_per_year * variances[GARCH_PERIOD]), color=BLUE, label="GARCH(1,1)")
+
+    axes.set_ylabel("volatility of the S&P 500,\nper cent a year")
+    axes.legend()
+    save(figure, output, "garch_volatility")
 
 
 def market_size_and_costs(results=RESULTS, output=FIGURE_FOLDER):
@@ -442,7 +609,7 @@ def calibration_surface(results=RESULTS, output=FIGURE_FOLDER):
         for number, (grid, marker) in enumerate(zip(calibration["grids"], GRID_MARKERS), start=1):
             profile = distance_profile(grid["distances"], parameter)
 
-            axes.plot(profile.index, profile.to_numpy(), color=BLUE, linewidth=0.8, marker=marker, markerfacecolor="white", label=f"grid {number}, ±{100 * grid['half_width']:g}%")
+            axes.plot(profile.index, profile.to_numpy(), color=BLUE, linewidth=0.8, marker=marker, markerfacecolor="white", label=rf"grid {number}, $\pm${100 * grid['half_width']:g}%")
 
         axes.axhline(calibration["distance"], **REFERENCE)
 
@@ -500,7 +667,7 @@ def leland_pass_through(results=RESULTS, output=FIGURE_FOLDER):
     save(figure, output, "leland_pass_through")
 
 
-FIGURE_FUNCTIONS = (vix_against_realised, validation_worlds, stylized_facts, expiry_cycle, footprint_test, market_size_and_costs, gap_decomposition, calibration_surface, leland_pass_through)
+FIGURE_FUNCTIONS = (vix_against_realised, market_diagram, hedging_and_gamma, validation_worlds, stylized_facts, one_world, expiry_cycle, footprint_test, footprint_histograms, market_size_and_costs, garch_volatility, gap_decomposition, calibration_surface, leland_pass_through)
 
 
 if __name__ == "__main__":
