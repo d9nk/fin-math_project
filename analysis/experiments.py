@@ -6,7 +6,7 @@ from itertools import islice
 import numpy as np
 import pandas as pd
 
-from analysis.stylized_facts import ACF_LAGS, absolute_to_deviation, excess_kurtosis, return_moments
+from analysis.stylized_facts import ACF_LAGS, absolute_to_deviation, excess_kurtosis, leverage_effect, return_moments
 from config import RESULTS, Config, baseline
 from model.simulation import simulate, summarise
 
@@ -80,6 +80,7 @@ def row_statistics(log, config):
         "excess_kurtosis": excess_kurtosis(returns),
         "absolute_to_deviation": absolute_to_deviation(returns),
         "absolute_to_deviation_monthly": absolute_to_deviation(returns, config.option_days),
+        "leverage_effect": leverage_effect(returns),
     }
 
 
@@ -92,7 +93,7 @@ def statistic_names(config):
         "max_feedback_bound", "multiple_root_share", "realised_variance", "predicted_amplification",
         *[f"cycle_variance_{day}" for day in range(config.option_days)],
         "mean_abs", "ac1", "hill", *[f"acf_{lag}" for lag in ACF_LAGS],
-        "excess_kurtosis", "absolute_to_deviation", "absolute_to_deviation_monthly",
+        "excess_kurtosis", "absolute_to_deviation", "absolute_to_deviation_monthly", "leverage_effect",
     ]
 
 

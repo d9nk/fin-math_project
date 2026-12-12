@@ -10,6 +10,7 @@ SUMMARY_FILE = "data_summary.json"
 ACF_LAGS = (1, 5, 10, 25, 50, 100)
 HILL_TAIL = 0.05
 VIX_HORIZON_DAYS = 21
+GAP_RESAMPLES = 10_000
 
 
 def autocorrelation(values, lag):
@@ -36,6 +37,12 @@ def excess_kurtosis(values):
     values = np.asarray(values, dtype=float)
     deviations = values - values.mean()
     return float(np.mean(deviations ** 4) / np.mean(deviations ** 2) ** 2 - 3.0)
+
+
+def leverage_effect(returns):
+    returns = np.asarray(returns, dtype=float)
+
+    return float(np.corrcoef(returns[:-1], np.abs(returns[1:]))[0, 1])
 
 
 def absolute_to_deviation(returns, days=1):
@@ -78,6 +85,21 @@ def relative_gap(implied_variance, realised_variance):
     return float(implied[paired].sum() / denominator - 1.0)
 
 
+def gap_interval(implied_variance, realised_variance, resamples=GAP_RESAMPLES, seed=0):
+    rng = np.random.default_rng(seed)
+    periods = len(implied_variance)
+
+    gaps = np.empty(resamples)
+
+    for resample in range(resamples):
+        drawn = rng.integers(0, periods, periods)
+        gaps[resample] = relative_gap(implied_variance[drawn], realised_variance[drawn])
+
+    low, high = np.percentile(gaps, [2.5, 97.5])
+
+    return float(low), float(high)
+
+
 def load_closes(name):
     return pd.read_csv(DATA_FOLDER / name, parse_dates=["date"], index_col="date")["close"]
 
@@ -98,7 +120,9 @@ def data_summary():
     implied = vix.to_numpy() ** 2
     realised = forward_realised_variance(returns.reindex(vix.index), VIX_HORIZON_DAYS)
     paired = np.isfinite(implied) & np.isfinite(realised)
+
     period_starts = np.arange(0, len(implied), VIX_HORIZON_DAYS)
+    gap_low, gap_high = gap_interval(implied[period_starts], realised[period_starts])
 
     return {
         "number_of_returns": len(returns),
@@ -109,9 +133,12 @@ def data_summary():
         "mean_forward_realised_volatility": float(np.sqrt(realised[paired]).mean()),
         "relative_gap": relative_gap(implied, realised),
         "relative_gap_non_overlapping": relative_gap(implied[period_starts], realised[period_starts]),
+        "relative_gap_low": gap_low,
+        "relative_gap_high": gap_high,
         "share_of_days_vix_above_realised": float(np.mean(implied[paired] > realised[paired])),
         "mean_absolute_to_standard_deviation": absolute_to_deviation(returns),
         "mean_absolute_to_standard_deviation_monthly": absolute_to_deviation(returns, VIX_HORIZON_DAYS),
+        "leverage_effect": leverage_effect(returns),
     }
 
 
