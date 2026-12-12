@@ -6,19 +6,7 @@ import pytest
 
 from analysis.experiments import CONFIGURATIONS, END_USERS, REPLICATIONS_FILE, statistic_names
 from analysis.prediction import PREDICTION_FILE
-from analysis.report_numbers import (
-    as_written,
-    basis_points,
-    in_words,
-    integer,
-    number,
-    optional,
-    p_value,
-    points,
-    prediction,
-    significant,
-    write_all,
-)
+from analysis.report_numbers import as_written, integer, number, p_value, points, prediction, significant, write_all
 from analysis.statistics import run_tests
 from analysis.stylized_facts import SUMMARY_FILE, data_summary, return_moments
 from analysis.validation import VALIDATION_FILE, gbm_rows, heston_row
@@ -26,23 +14,22 @@ from config import CALIBRATION_FILE, Config
 
 
 def test_formatters():
-    assert number(1234.567, 2) == r"1\,234.57"
+    assert number(1234.567, 2) == "1{,}234.57"
     assert number(-0.0001, 2) == "0.00"
     assert number(-1.25, 2) == r"\ensuremath{-}1.25"
+
     assert integer(42) == "42"
     assert points(0.0325) == "3.25"
-    assert basis_points(0.0005) == "5.00"
+
     assert significant(0.0) == "0"
     assert significant(0.01234, 3) == "0.0123"
     assert as_written(0.0001) == "0.0001"
+
     assert p_value(0.0002) == r"\ensuremath{<}\,0.001"
     assert p_value(0.0423) == "0.0423"
-    assert prediction(None) == "---"
+
+    assert prediction(None) == "--"
     assert prediction(0.025) == "2.50"
-    assert optional(significant, None) == "---"
-    assert in_words([]) == "none"
-    assert in_words(["a"]) == "a"
-    assert in_words(["a", "b", "c"]) == "a, b and c"
 
 
 def test_formatters_reject_invalid_values():
@@ -54,7 +41,7 @@ def test_formatters_reject_invalid_values():
         significant(float("inf"))
 
 
-def build_synthetic_inputs(tmp_path, monkeypatch, nelder_mead=None, multiple_root_share=0.0, dropped_prediction=False):
+def build_synthetic_inputs(tmp_path, monkeypatch, dropped_prediction):
     data_dir = tmp_path / "data"
     results_dir = tmp_path / "results"
     data_dir.mkdir()
@@ -91,7 +78,7 @@ def build_synthetic_inputs(tmp_path, monkeypatch, nelder_mead=None, multiple_roo
             "distance": 4.2,
             "moments_off": [],
         },
-        "nelder_mead": nelder_mead,
+        "nelder_mead": None,
         "runs": 8,
         "days": len(rets),
         "burn_in": 1260,
@@ -123,7 +110,7 @@ def build_synthetic_inputs(tmp_path, monkeypatch, nelder_mead=None, multiple_roo
         for world in range(32):
             row = {"configuration": cfg_name, "world": world, "failed": False}
             for col in stat_cols:
-                row[col] = 0.05 if col != "multiple_root_share" else multiple_root_share
+                row[col] = 0.05 if col != "multiple_root_share" else 0.0
             row["gap"] = (0.04 if cfg_name == "base" else 0.01) + rng.normal(0.0, 0.004)
             if cfg_name == "write":
                 row["gap"] = -0.02 + rng.normal(0.0, 0.004)
@@ -140,18 +127,7 @@ def build_synthetic_inputs(tmp_path, monkeypatch, nelder_mead=None, multiple_roo
     run_tests(results_dir)
 
     exploratory = {
-        "worlds": 32,
-        "failed_worlds": 0,
-        "impact_on": {"gap": 0.04, "exposure_weighted_gap": 0.03, "path_premium": 0.02},
-        "impact_off": {"gap": 0.01, "exposure_weighted_gap": 0.005, "path_premium": 0.002},
-        "footprints": {
-            key: {"mean": 0.03 - 0.005 * i, "ci_low": 0.01, "ci_high": 0.04, "n": 32}
-            for i, key in enumerate(("gap", "exposure_weighted_gap", "path_premium"))
-        },
-        "amplification": {
-            key: {"mean": 0.1, "ci_low": 0.05, "ci_high": 0.15, "n": 32}
-            for key in ("realised", "orders", "within_run", "order_weighted")
-        },
+        "footprints": {"gap": {"mean": 0.04}, "exposure_weighted_gap": {"mean": 0.03}, "path_premium": {"mean": 0.02}},
     }
     (results_dir / "exploratory.json").write_text(json.dumps(exploratory) + "\n")
 
@@ -165,24 +141,19 @@ def build_synthetic_inputs(tmp_path, monkeypatch, nelder_mead=None, multiple_roo
     return results_dir
 
 
-def test_write_all_handles_optional_nelder_mead_zero_roots_and_dropped_predictions(tmp_path, monkeypatch):
-    results_dir = build_synthetic_inputs(
-        tmp_path,
-        monkeypatch,
-        nelder_mead=None,
-        multiple_root_share=0.0,
-        dropped_prediction=True,
-    )
+def test_write_all_writes_every_number_and_table(tmp_path, monkeypatch):
+    results_dir = build_synthetic_inputs(tmp_path, monkeypatch, dropped_prediction=True)
     output_dir = tmp_path / "generated"
 
     write_all(results=results_dir, output=output_dir)
 
-    expected_files = {"numbers.tex", "parameters.tex", "moments.tex", "tests.tex", "sensitivity.tex", "validation.tex", "code_map.tex"}
+    expected_files = {"numbers.tex", "agents.tex", "parameters.tex", "moments.tex", "tests.tex", "sensitivity.tex"}
     assert {path.name for path in output_dir.glob("*.tex")} == expected_files
 
     numbers_tex = (output_dir / "numbers.tex").read_text()
-    assert r"\newcommand{\calibrationNelderMeadEvaluations}{0}" in numbers_tex
-    assert r"\newcommand{\runUsersEightyFourMultipleRootShare}{0}" in numbers_tex
-    assert r"\newcommand{\hOneRatioToPredictedHigh}{---}" in numbers_tex
-    assert r"\newcommand{\hThreePredictedRatioLow}{---}" in numbers_tex
+
+    assert r"\newcommand{\hOnePredictedHigh}{--}" in numbers_tex
     assert r"\newcommand{\garchFootprintMean}{2.00}" in numbers_tex
+    assert r"\newcommand{\exploratoryPathShare}{50}" in numbers_tex
+    assert r"\newcommand{\exploratoryWeightingShare}{25}" in numbers_tex
+    assert r"\newcommand{\exploratoryRemainderShare}{25}" in numbers_tex
