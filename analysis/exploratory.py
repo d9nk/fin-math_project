@@ -1,11 +1,12 @@
 import json
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
 
 from analysis.experiments import SEED, WORLDS, configuration
-from analysis.statistics import contrast, ratio_minus_one
+from analysis.statistics import contrast, ratio_minus_one, within_worlds
 from config import RESULTS
 from model.simulation import analysed_auction_days, issue_variances, simulate, summarise
 
@@ -13,6 +14,7 @@ EXPLORATORY_FILE = "exploratory.json"
 IMPACT_ON, IMPACT_OFF = "base", "no_impact"
 GAP_MEASURES = ["gap", "exposure_weighted_gap", "path_premium"]
 AMPLIFICATION_MEASURES = ["return_variance", "order_variance", "weighted_amplification"]
+NO_LEARNING = 10 ** 9
 
 
 def exposure_weighted_gap(log, config):
@@ -68,6 +70,26 @@ def measure_table():
     return pd.DataFrame(rows)
 
 
+def gap_without_learning(name, world):
+    config = replace(configuration(name), prior_issues=NO_LEARNING)
+
+    try:
+        log = simulate(config, [SEED, world])
+    except RuntimeError:
+        return np.nan
+
+    return summarise(log, config)["gap"]
+
+
+def footprint_without_learning():
+    names = [IMPACT_ON] * WORLDS + [IMPACT_OFF] * WORLDS
+
+    with ProcessPoolExecutor() as pool:
+        gaps = np.reshape(list(pool.map(gap_without_learning, names, list(range(WORLDS)) * 2)), (2, WORLDS))
+
+    return within_worlds(contrast, *(pd.Series(row) for row in gaps))
+
+
 def amplification_summary(impact_on, impact_off):
     return {
         "realised": ratio_minus_one(impact_on.return_variance / impact_off.return_variance),
@@ -95,7 +117,7 @@ def summarise_measures(table):
 
 def run_exploratory():
     RESULTS.mkdir(parents=True, exist_ok=True)
-    summary = summarise_measures(measure_table())
+    summary = {**summarise_measures(measure_table()), "no_learning": footprint_without_learning()}
     (RESULTS / EXPLORATORY_FILE).write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
 
     return summary
@@ -104,5 +126,5 @@ def run_exploratory():
 if __name__ == "__main__":
     summary = run_exploratory()
     
-    for name, result in {**summary["footprints"], **summary["amplification"]}.items():
+    for name, result in {**summary["footprints"], **summary["amplification"], "no_learning": summary["no_learning"]}.items():
         print(f"{name}: {result['mean']:+.4f} ({result['ci_low']:+.4f}, {result['ci_high']:+.4f})")
