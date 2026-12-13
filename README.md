@@ -10,13 +10,13 @@ Options on the S&P 500 are on average sold at a higher volatility than the one t
 
 We simulate a market of 300 agents calibrated to the S&P 500 and run every market twice, once with the orders of the hedge moving the price and once without. The two runs share every random number, so the difference between them is the effect of hedging.
 
-| Hypothesis | Effect on the gap, points of variance | 95% interval | Test over 300 worlds |
+| Hypothesis | Effect on the gap, points of variance | 95% interval | Test |
 |---|---|---|---|
-| H1: hedging that moves the price raises the gap | +4.55 | [4.34, 4.76] | paired t-test |
-| H2: the sign turns around when the dealers are the buyers | -4.43 | [-4.62, -4.23] | Wilcoxon signed-rank |
-| H3: the change is larger with one expiry date than with a new issue every day | 2.87 | [2.70, 3.04] | interaction in a regression |
+| H1: hedging that moves the price raises the gap | +4.55 | [4.34, 4.76] | paired t-test, 300 worlds |
+| H2: the sign turns around when the dealers are the buyers | -4.43 | [-4.62, -4.23] | Wilcoxon signed-rank, 300 worlds |
+| H3: the change is larger with one expiry date than with a new issue every day | 2.87 | [2.70, 3.04] | interaction in a regression, 299 worlds |
 
-One point is one per cent of the realised variance. All three null hypotheses are rejected at the 5% level with Holm's correction. At the strength of the feedback that we assume, the effect in H1 is about a fifth of the gap in the data. This is the case in which all options share one strike and one expiry date; when they are spread over many, as in the real market, 7% is left.
+One point is one per cent of the realised variance. All three null hypotheses are rejected at the 5% level with Holm's correction. At the strength of the feedback that we assume, the effect in H1 is about a fifth of the gap in the data. This is the case in which all options share one strike and one expiry date; when they are spread over many, as in the real market, it is 7%.
 
 ## Where to start
 

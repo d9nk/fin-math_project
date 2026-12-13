@@ -357,7 +357,7 @@ def parameters_table(config, calibration, garch):
         ("$w_i$", "forecast window of a dealer, days", f"{integer(config.window_low)}--{integer(config.window_high)}"),
         ("$n_0$", "weight of the starting multiplier", integer(config.prior_issues)),
         (r"$\kappa$", "cost of a hedge trade, share", as_written(config.cost_rate)),
-        ("$r$", "interest rate", as_written(INTEREST_RATE)),
+        ("", "interest rate", as_written(INTEREST_RATE)),
     ]
 
     stock_market = [
