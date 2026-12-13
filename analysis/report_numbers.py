@@ -173,6 +173,7 @@ def run_numbers(replications):
         "runLargestMarket": integer(max(END_USERS)),
         "runLargestMarketSeveralSolutions": integer(several_solutions.sum()),
         "runNoImpactGap": points(world_mean(replications, "gap", "no_impact")),
+        "runNoImpactLelandPredicted": number(world_mean(replications, "absolute_to_deviation", "no_impact") / sqrt(2 / pi), 3),
         "runMeanFeedbackRatio": number(world_mean(replications, "mean_feedback_ratio"), 2),
         "runMaxFeedbackRatio": number(world_mean(replications, "max_feedback_ratio"), 2),
         "runMaxFeedbackRatioDaily": number(world_mean(replications, "max_feedback_ratio", "daily"), 2),
