@@ -16,7 +16,7 @@ We simulate a market of 300 agents calibrated to the S&P 500 and run every marke
 | H2: the sign turns around when the dealers are the buyers | -4.43 | [-4.62, -4.23] | Wilcoxon signed-rank |
 | H3: the change is larger with one expiry date than with a new issue every day | 2.87 | [2.70, 3.04] | interaction in a regression |
 
-One point is one per cent of the realised variance. All three null hypotheses are rejected at the 5% level with Holm's correction. At the strength of the feedback that we assume, the effect in H1 is about a fifth of the gap in the data.
+One point is one per cent of the realised variance. All three null hypotheses are rejected at the 5% level with Holm's correction. At the strength of the feedback that we assume, the effect in H1 is about a fifth of the gap in the data. This is the case in which all options share one strike and one expiry date; when they are spread over many, as in the real market, 7% is left.
 
 ## Where to start
 
@@ -65,9 +65,9 @@ The exploratory analysis and the run with GARCH dealers were added after the res
 
 | In the report | Function |
 |---|---|
-| Figure 1, VIX and realised volatility | `vix_against_realised` in `analysis/figures.py` |
-| Figure 2, idea of the hypotheses | `hedging_and_gamma` |
-| Figure 3, agents and markets | `market_diagram` |
+| Figure 1, idea of the hypotheses | `hedging_and_gamma` in `analysis/figures.py` |
+| Figure 2, agents and markets | `market_diagram` |
+| Figure 3, VIX and realised volatility | `vix_against_realised` |
 | Figure 4, stylized facts | `stylized_facts` |
 | Figure 5, footprint in the three markets | `footprint_histograms` |
 | Table 1, agents | `agents_table` in `analysis/report_numbers.py` |
@@ -77,11 +77,11 @@ The exploratory analysis and the run with GARCH dealers were added after the res
 | Table 5, tests | `tests_table` |
 | numbers in the text | the functions `..._numbers` in `analysis/report_numbers.py` |
 
-`make figures` also draws the figures of the slides and a few that are in neither.
+The slides show the same results in another style. The daily returns on slide 7 are the returns of `data/sp500.csv` and of `results/paths/base.csv`. `make figures` also draws a few figures that are in neither.
 
 ## Sources used in the code
 
-- Black-Scholes prices and Greeks, the profit of a hedged position, historical and implied volatility, the Leland number and the fixed point of Section 11.9 follow the lectures and seminars of the course.
+- Black-Scholes prices and Greeks, the profit of a hedged position, historical and implied volatility, the Leland number and the fixed point of the stock price follow the lectures and seminars of the course.
 - `model/heston.py` is adapted from the course notebook of Seminar 8.
 - `model/speculators.py` and the estimation by simulated moments follow Franke and Westerhoff (2012), Structural stochastic volatility in asset pricing dynamics: Estimation and model contest, Journal of Economic Dynamics and Control 36(8).
 - `model/garch.py` and `analysis/garch.py` follow Bollerslev (1986), Generalized autoregressive conditional heteroskedasticity, Journal of Econometrics 31(3). This is the model beyond the course.
