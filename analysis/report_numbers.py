@@ -161,6 +161,10 @@ def run_numbers(replications):
     failed_worlds = sorted(set(replications[replications.failed].world))
     several_solutions = world_table(replications, "multiple_root_share")[f"users_{max(END_USERS)}"] > 0
 
+    path = world_table(replications, "path_premium")
+    path_single = path["base"] - path["no_impact"]
+    path_daily = path["daily"] - path["daily_no_impact"]
+
     return {
         "runWorlds": integer(replications.world.nunique()),
         "runConfigurations": integer(replications.configuration.nunique()),
@@ -169,6 +173,11 @@ def run_numbers(replications):
         "runLargestMarket": integer(max(END_USERS)),
         "runLargestMarketSeveralSolutions": integer(several_solutions.sum()),
         "runNoImpactGap": points(world_mean(replications, "gap", "no_impact")),
+        "runMeanFeedbackRatio": number(world_mean(replications, "mean_feedback_ratio"), 2),
+        "runMaxFeedbackRatio": number(world_mean(replications, "max_feedback_ratio"), 2),
+        "runMaxFeedbackRatioDaily": number(world_mean(replications, "max_feedback_ratio", "daily"), 2),
+        "runPathWrite": points((path["write"] - path["write_no_impact"]).mean()),
+        "runPathConcentration": points((path_single - path_daily).mean()),
         "runBaseHill": number(world_mean(replications, "hill"), 3),
         "runBaseAcfOne": number(world_mean(replications, "acf_1"), 3),
         "runBaseExcessKurtosis": number(world_mean(replications, "excess_kurtosis"), 2),
@@ -238,9 +247,11 @@ def secondary_numbers(tests, data, exploratory):
     return {
         "shareOfDataGapLow": number(100 * min(shares_of_data_gap), 0),
         "shareOfDataGapHigh": number(100 * max(shares_of_data_gap), 0),
+        "shareOfDataGapDaily": number(100 * tests["h3"]["footprint_daily"] / parts["relative_gap"], 0),
         "decompositionTotal": points(parts["total"]),
         "decompositionBreakEven": points(parts["break_even"]["mean"]),
         **interval_numbers("placebo", tests["placebo"]),
+        **interval_numbers("noLearning", exploratory["no_learning"]),
         **interval_numbers("path", tests["path_statistic"]),
         **interval_numbers("amplification", tests["amplification"]),
         "amplificationPredicted": points(tests["amplification"]["predicted"]),
@@ -417,15 +428,18 @@ def tests_table(tests, garch):
     return tabular("llrrrr", header, body)
 
 
-def sensitivity_table(tests):
-    header = row(r"\multicolumn{3}{c}{\textbf{Number of end-users}}", r"\multicolumn{3}{c}{\textbf{Cost of a hedge trade, b.p.}}")
-    header += "\n" + r"\cmidrule(lr){1-3}\cmidrule(lr){4-6}" + "\n"
-    header += row("Level", "Footprint", r"95\% CI", "Level", "Footprint", r"95\% CI")
+def sensitivity_table(tests, config):
+    header = row(r"\multicolumn{4}{c}{\textbf{Number of end-users}}", r"\multicolumn{3}{c}{\textbf{Cost of a hedge trade, b.p.}}")
+    header += "\n" + r"\cmidrule(lr){1-4}\cmidrule(lr){5-7}" + "\n"
+    header += row("Level", r"$\bar a$", "Footprint", r"95\% CI", "Level", "Footprint", r"95\% CI")
 
-    body = [row(integer(size["level"]), *effect_and_interval(size, "mean"), integer(cost["level"]), *effect_and_interval(cost, "mean"))
+    feedback_per_user = config.target_feedback / config.end_users
+
+    body = [row(integer(size["level"]), number(feedback_per_user * size["level"], 3), *effect_and_interval(size, "mean"),
+                integer(cost["level"]), *effect_and_interval(cost, "mean"))
             for size, cost in zip(tests["sensitivity_market_size"], tests["sensitivity_costs"], strict=True)]
 
-    return tabular("crccrc", header, body)
+    return tabular("ccrccrc", header, body)
 
 
 def read_results(results):
@@ -465,7 +479,7 @@ def write_all(results=RESULTS, output=GENERATED):
         "parameters": parameters_table(config, inputs["calibration"], inputs["garch"]),
         "moments": moments_table(inputs["calibration"], inputs["replications"], inputs["data"]),
         "tests": tests_table(inputs["tests"], inputs["garch"]),
-        "sensitivity": sensitivity_table(inputs["tests"]),
+        "sensitivity": sensitivity_table(inputs["tests"], config),
     }
 
     output.mkdir(parents=True, exist_ok=True)

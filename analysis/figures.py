@@ -484,11 +484,11 @@ def footprint_histograms(results=RESULTS, output=FIGURE_FOLDER):
         axes.annotate(f"{100 * estimate:+.2f}", (100 * estimate + 3.5 * side, 0.55), xycoords=("data", "axes fraction"),
                       ha="center", fontsize=11)
 
-        axes.set_ylabel(market, rotation=0, ha="right", va="center")
-        axes.set_yticks([])
-        axes.spines["left"].set_visible(False)
+        axes.text(0.01, 0.95, market, transform=axes.transAxes, va="top")
+        axes.set_yticks([0, 40, 80])
         axes.grid(False)
 
+    panels[1].set_ylabel("number of worlds")
     panels[-1].set_xlabel("change of the gap when hedging moves the price, percentage points of variance")
 
     save(figure, output, "footprint_histograms")

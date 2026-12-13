@@ -7,7 +7,7 @@ import pytest
 from analysis.experiments import CONFIGURATIONS, END_USERS, REPLICATIONS_FILE, statistic_names
 from analysis.prediction import PREDICTION_FILE
 from analysis.report_numbers import as_written, integer, number, p_value, points, prediction, significant, write_all
-from analysis.statistics import run_tests
+from analysis.statistics import TESTS_FILE, run_tests
 from analysis.stylized_facts import SUMMARY_FILE, data_summary, return_moments
 from analysis.validation import VALIDATION_FILE, gbm_rows, heston_row
 from config import CALIBRATION_FILE, Config
@@ -128,6 +128,7 @@ def build_synthetic_inputs(tmp_path, monkeypatch, dropped_prediction):
 
     exploratory = {
         "footprints": {"gap": {"mean": 0.04}, "exposure_weighted_gap": {"mean": 0.03}, "path_premium": {"mean": 0.02}},
+        "no_learning": {"mean": -0.001, "ci_low": -0.002, "ci_high": 0.0005},
     }
     (results_dir / "exploratory.json").write_text(json.dumps(exploratory) + "\n")
 
@@ -157,3 +158,21 @@ def test_write_all_writes_every_number_and_table(tmp_path, monkeypatch):
     assert r"\newcommand{\exploratoryPathShare}{50}" in numbers_tex
     assert r"\newcommand{\exploratoryWeightingShare}{25}" in numbers_tex
     assert r"\newcommand{\exploratoryRemainderShare}{25}" in numbers_tex
+
+
+def test_tables_show_each_effect_with_its_own_interval(tmp_path, monkeypatch):
+    results_dir = build_synthetic_inputs(tmp_path, monkeypatch, dropped_prediction=False)
+    output_dir = tmp_path / "generated"
+
+    write_all(results=results_dir, output=output_dir)
+
+    tests = json.loads((results_dir / TESTS_FILE).read_text())
+    summary, sensitivity = ((output_dir / name).read_text() for name in ("tests.tex", "sensitivity.tex"))
+
+    for hypothesis, estimate in (("h1", "mean_difference"), ("h2", "hodges_lehmann"), ("h3", "beta")):
+        effect, low, high = (points(tests[hypothesis][key]) for key in (estimate, "ci_low", "ci_high"))
+        assert f"{effect} & [{low}, {high}]" in summary
+
+    for level in tests["sensitivity_market_size"] + tests["sensitivity_costs"]:
+        effect, low, high = (points(level[key]) for key in ("mean", "ci_low", "ci_high"))
+        assert f"{effect} & [{low}, {high}]" in sensitivity
